@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#11100e">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>ERROR143 Dialogue Lab · 中英双语台词学习站</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> LOCAL FAN STUDY TOOL · 中英双语</div>
+        <div class="wordmark" aria-label="ERROR 143">
+          <span class="wordmark-error">ERROR</span><span class="wordmark-number">143</span>
+        </div>
+        <h1>对话学习站 <span>/ Dialogue Lab</span></h1>
+        <p class="lead">
+          把整部游戏的台词、选项、中英文翻译和原声放在同一页。四六级词汇会自动标记，点击单词即可查看音标与词义。
+        </p>
+      </div>
+      <div class="hero-panel">
+        <div class="signal-line">
+          <span>CONNECTION ESTABLISHED</span>
+          <span class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="stat-grid">
+          <div><strong id="statDialogue">—</strong><span>台词与选项</span></div>
+          <div><strong id="statVoiced">—</strong><span>可播放原声</span></div>
+          <div><strong id="statVocab">—</strong><span>四六级词条</span></div>
+          <div><strong id="statSections">—</strong><span>剧情段落</span></div>
+        </div>
+        <div class="hero-note">
+          <span class="keycap">TIP</span>
+          在搜索框输入中文、英文或说话者；按 <kbd>/</kbd> 可快速聚焦搜索。
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="剧情筛选">
+        <div class="side-title">
+          <span>STORY INDEX</span>
+          <span>剧情索引</span>
+        </div>
+        <nav id="dayNav" class="day-nav"></nav>
+
+        <div class="side-title side-title-spaced">
+          <span>VOCAB FILTER</span>
+          <span>词汇显示</span>
+        </div>
+        <div class="level-switches">
+          <button class="level-switch level-cet4 is-on" data-level="cet4" aria-pressed="true">
+            <span class="level-dot"></span>四级 CET-4
+          </button>
+          <button class="level-switch level-cet6 is-on" data-level="cet6" aria-pressed="true">
+            <span class="level-dot"></span>六级 CET-6
+          </button>
+        </div>
+        <div class="legend">
+          <div><span class="legend-swatch swatch-cet4"></span>四级词：青色点线</div>
+          <div><span class="legend-swatch swatch-cet6"></span>六级词：琥珀色点线</div>
+          <div><span class="legend-swatch swatch-both"></span>同时收录于四、六级</div>
+        </div>
+        <button id="savedWordsButton" class="saved-words-button">
+          <span>生词本</span>
+          <strong id="savedWordsCount">0</strong>
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <section class="control-deck" aria-label="搜索与筛选">
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true"></span>
+            <span class="sr-only">搜索台词</span>
+            <input id="searchInput" type="search" autocomplete="off" placeholder="搜索英文、中文、说话者…">
+            <kbd>/</kbd>
+          </label>
+          <div class="control-actions">
+            <button id="voicedToggle" class="filter-toggle" aria-pressed="false">
+              <span class="audio-mini-icon" aria-hidden="true">▶</span>
+              只看配音
+            </button>
+            <label class="select-wrap">
+              <span class="sr-only">选择剧情段落</span>
+              <select id="sectionSelect"></select>
+            </label>
+            <button id="resetFilters" class="ghost-button">重置</button>
+          </div>
+        </section>
+
+        <div id="wordFilterBar" class="word-filter-bar" hidden>
+          <span>正在只看单词：</span>
+          <strong id="wordFilterText"></strong>
+          <button id="clearWordFilter">清除</button>
+        </div>
+
+        <div class="results-heading">
+          <div>
+            <div class="results-kicker" id="resultsKicker">ALL DIALOGUE</div>
+            <h2 id="resultsTitle">全部台词</h2>
+          </div>
+          <div class="results-meta">
+            <span id="resultsCount">0 条</span>
+            <span id="resultsHint">点击带点线的单词查看释义</span>
+          </div>
+        </div>
+
+        <div id="sectionStrip" class="section-strip" aria-label="本日剧情段落"></div>
+        <div id="dialogueList" class="dialogue-list" aria-live="polite"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-glyph">404</div>
+          <h3>没有匹配的台词</h3>
+          <p>试试关闭“只看配音”，更换日期，或清除单词筛选。</p>
+          <button id="emptyReset" class="primary-button">清除全部筛选</button>
+        </div>
+        <button id="loadMore" class="load-more" hidden>加载更多台词</button>
+      </main>
+    </div>
+  </div>
+
+  <div class="audio-player" id="audioPlayer" hidden>
+    <div class="player-progress"><span id="audioProgress"></span></div>
+    <button id="playerToggle" class="player-toggle" aria-label="暂停">Ⅱ</button>
+    <div class="player-copy">
+      <span id="playerSpeaker">MICAH</span>
+      <p id="playerLine">No audio selected.</p>
+    </div>
+    <div class="speed-control" aria-label="播放速度">
+      <button data-speed="0.75">0.75×</button>
+      <button data-speed="1" class="is-active">1×</button>
+      <button data-speed="1.25">1.25×</button>
+    </div>
+    <button id="playerClose" class="player-close" aria-label="关闭播放器">×</button>
+  </div>
+
+  <aside id="vocabDrawer" class="vocab-drawer" aria-hidden="true" aria-label="词汇详情">
+    <button id="drawerClose" class="drawer-close" aria-label="关闭词汇详情">×</button>
+    <div id="drawerContent"></div>
+  </aside>
+  <div id="drawerScrim" class="drawer-scrim" hidden></div>
+
+  <footer class="site-footer">
+    <span>ERROR143 Dialogue Lab · 个人学习用途</span>
+    <span>所有角色、台词、配音及相关素材版权归原作者 Jenny Vi Pham / ERROR143 团队所有。</span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="vocab.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
