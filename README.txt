@@ -5,6 +5,14 @@ ERROR143 Dialogue Lab
 --------
 双击“打开网站.cmd”，或直接用浏览器打开 index.html。
 
+iPhone / 在线版
+---------------
+短网址：https://tinyurl.com/26rceren
+完整网址：https://cdn.jsdelivr.net/gh/chessirecat/e143-study-39fa7c@main/index.xhtml
+
+iPhone 使用 Safari 打开短网址即可。可在分享菜单中选择“添加到主屏幕”。
+线上配音已转为 Safari 支持的 AAC/M4A 格式。
+
 功能
 ----
 - 收录 49 个剧情段落、2,560 条台词与选项；其中 502 条配有可点击原声。
